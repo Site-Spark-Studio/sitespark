@@ -1,633 +1,788 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SiteSpark Studio | Websites for ₹99</title>
+<title>SiteSpark Studio | Your Ideas, Our Websites</title>
+<meta name="description" content="Affordable and creative website solutions. Get website code for ₹99 or a complete published website for ₹119.">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{
+ --bg:#080d1b;
+ --panel:#111a30;
+ --panel2:#17243d;
+ --cyan:#51e0f5;
+ --purple:#a78bfa;
+ --pink:#f48acb;
+ --white:#f7f8ff;
+ --muted:#a8b5cd;
+ --green:#7cf5c1;
 }
 
-html { scroll-behavior: smooth; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:'DM Sans',sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ overflow-x:hidden;
+ line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
 
-body {
-  font-family: Arial, sans-serif;
-  background: #080c1b;
-  color: #f8fafc;
-  overflow-x: hidden;
+.container{width:min(1120px,90%);margin:auto}
+
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(8,13,27,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid #25314a;
+}
+.nav{
+ min-height:76px;display:flex;
+ justify-content:space-between;
+ align-items:center;gap:20px;
+}
+.brand{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:23px;font-weight:700;
+ color:white;
+}
+.brand span{color:var(--cyan)}
+.brand-icon{color:var(--purple);font-size:27px}
+nav{display:flex;align-items:center;gap:25px}
+nav a{font-size:14px;color:#c4cee0}
+nav a:hover{color:var(--cyan)}
+
+.btn{
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:8px;
+ padding:13px 23px;border-radius:11px;
+ background:linear-gradient(110deg,#16a8dc,#7557e9);
+ color:white;font-weight:700;
+ border:0;cursor:pointer;
+ transition:.25s;
+ box-shadow:0 8px 28px #4d8dff30;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.btn-outline{
+ background:transparent;
+ border:1px solid #53688d;
+ box-shadow:none;
+}
+.btn-small{padding:9px 16px;font-size:13px}
+
+.hero{
+ position:relative;padding:95px 0 105px;
+ background:
+ radial-gradient(ellipse at 15% 20%,#173b6480,transparent 42%),
+ radial-gradient(ellipse at 85% 30%,#55358b55,transparent 40%);
+ overflow:hidden;
+}
+.hero-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:45px;
+}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ color:var(--cyan);background:#142b3b;
+ border:1px solid #28536b;
+ border-radius:30px;padding:8px 14px;
+ font-size:12px;font-weight:700;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(42px,5.6vw,68px);
+ line-height:1.08;letter-spacing:-2px;
+ margin:25px 0;
+}
+.gradient{
+ background:linear-gradient(100deg,#5de7f4,#9c91ff,#f18aca);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.hero-copy{font-size:17px;color:#bac7dc;max-width:510px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-note{font-size:12px;color:#91a4c1;margin-top:20px}
+
+.hero-art{
+ position:relative;min-height:420px;
+ display:flex;align-items:center;justify-content:center;
+}
+.glow{
+ position:absolute;width:330px;height:330px;
+ background:#6554ef;filter:blur(100px);opacity:.25;
+}
+.browser{
+ position:relative;width:100%;max-width:460px;
+ background:#f5f7ff;border-radius:17px;
+ overflow:hidden;color:#17213a;
+ box-shadow:0 35px 90px #0008;
+ transform:rotate(-3deg);
+ animation:float 6s ease-in-out infinite;
+}
+.browser-top{
+ background:#e8edf8;padding:13px 16px;
+ display:flex;gap:6px;align-items:center;
+}
+.circle{width:9px;height:9px;border-radius:50%;background:#ff8c91}
+.circle:nth-child(2){background:#ffd16b}
+.circle:nth-child(3){background:#64d8a0}
+.address{
+ background:white;border-radius:5px;
+ margin-left:12px;padding:4px 15px;
+ font-size:9px;color:#8290a8;flex:1;
+}
+.browser-content{padding:22px}
+.mock-nav{display:flex;justify-content:space-between;font-size:11px;font-weight:bold}
+.mock-logo{color:#5c4ce5}
+.mock-hero{
+ margin-top:24px;padding:25px 18px;
+ border-radius:12px;
+ background:linear-gradient(130deg,#e1eaff,#f2e8ff);
+}
+.mock-hero h3{font-size:23px;line-height:1.2;color:#24385e}
+.mock-hero p{font-size:10px;color:#697a9c;margin:10px 0}
+.mock-btn{
+ display:inline-block;background:#6956e9;
+ color:white;padding:7px 12px;border-radius:5px;font-size:9px;
+}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.mock-card{height:70px;border-radius:9px;background:#e8efff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.float-tag{
+ position:absolute;background:#182641;
+ border:1px solid #41557a;
+ border-radius:13px;padding:12px 16px;
+ box-shadow:0 12px 35px #0005;
+ font-size:12px;animation:float 5s ease-in-out infinite;
+}
+.tag-one{right:-15px;top:35px}
+.tag-two{left:-18px;bottom:35px;animation-delay:1s}
+.tag-three{right:5px;bottom:5px;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+
+section{padding:85px 0}
+.section-head{text-align:center;margin-bottom:45px}
+.kicker{
+ text-transform:uppercase;letter-spacing:2px;
+ color:var(--cyan);font-size:11px;font-weight:800;
+}
+.section-head h2{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(30px,4vw,43px);
+ margin:9px 0;
+}
+.section-head p{color:var(--muted);max-width:630px;margin:auto}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{
+ background:linear-gradient(145deg,#17243d,#10192c);
+ border:1px solid #263653;
+ border-radius:19px;padding:25px;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-7px);border-color:#5779a9}
+.card h3{margin:15px 0 7px;font-size:18px}
+.card p{color:var(--muted);font-size:14px}
+.illustration{
+ height:135px;border-radius:14px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:57px;overflow:hidden;
+ background:linear-gradient(135deg,#263e65,#493b78);
+}
+.illustration.blue{background:linear-gradient(135deg,#123c59,#1b6881)}
+.illustration.pink{background:linear-gradient(135deg,#59345e,#a04b81)}
+.illustration.green{background:linear-gradient(135deg,#174a4b,#267e72)}
+.illustration.orange{background:linear-gradient(135deg,#65412d,#a66a3c)}
+
+.services{background:#0c1426}
+.service-card{padding:0;overflow:hidden}
+.service-card .content{padding:20px 22px 25px}
+.service-card .illustration{border-radius:0;height:165px}
+.service-card h3{margin-top:0}
+
+.pricing-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:25px;max-width:880px;margin:auto;
+}
+.price-card{
+ position:relative;background:#121e35;
+ border:1px solid #344665;
+ padding:32px;border-radius:22px;
+ overflow:hidden;
+}
+.price-card.featured{
+ border:2px solid #65dff3;
+ background:linear-gradient(145deg,#182e48,#211e45);
+ box-shadow:0 20px 65px #4a80db20;
+}
+.popular{
+ position:absolute;right:0;top:0;
+ background:linear-gradient(90deg,#1ba8d6,#8158eb);
+ padding:7px 15px;border-radius:0 0 0 12px;
+ font-size:10px;font-weight:800;
+}
+.plan-label{font-size:13px;color:var(--cyan);font-weight:800}
+.price{font-size:53px;font-weight:800;margin:12px 0 0}
+.price small{font-size:14px;color:var(--muted);font-weight:400}
+.price-desc{color:var(--muted);font-size:14px;margin:5px 0 20px}
+.check-list{list-style:none;margin:22px 0}
+.check-list li{padding:8px 0;color:#d3deee;font-size:14px}
+.check-list li:before{content:"✓";color:var(--green);font-weight:900;margin-right:10px}
+.price-card .btn{width:100%}
+.offer-note{text-align:center;color:var(--green);font-size:12px;margin-top:17px}
+
+.steps{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+}
+.step{
+ background:#121f36;padding:22px;border:1px solid #2a3c59;
+ border-radius:15px;
+}
+.step-num{font-size:28px;color:var(--cyan);font-weight:800}
+.step h3{font-size:16px;margin:10px 0}
+.step p{font-size:13px;color:var(--muted)}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.portfolio{
+ border:1px solid #293b59;border-radius:17px;
+ overflow:hidden;background:#121e35;
+}
+.portfolio-art{
+ height:190px;padding:22px;
+ display:flex;align-items:center;justify-content:center;
+}
+.portfolio-art.one{background:linear-gradient(135deg,#4e8be4,#9a78e8)}
+.portfolio-art.two{background:linear-gradient(135deg,#d57b9d,#f4bd84)}
+.portfolio-art.three{background:linear-gradient(135deg,#157c83,#75cbb1)}
+.mini-site{
+ background:#fff;color:#253250;
+ width:85%;height:130px;border-radius:9px;
+ padding:12px;box-shadow:0 15px 25px #0003;
+}
+.mini-site strong{font-size:14px}
+.mini-site p{font-size:9px;color:#65738b;margin:8px 0}
+.mini-lines{height:6px;width:70%;background:#dfe7f4;margin:7px 0;border-radius:5px}
+.mini-blocks{display:flex;gap:7px;margin-top:10px}
+.mini-blocks span{height:33px;flex:1;background:#e7edff;border-radius:5px}
+.portfolio-info{padding:17px}
+.portfolio-info h3{font-size:16px}
+.portfolio-info p{font-size:12px;color:var(--muted)}
+.example-label{font-size:10px;color:var(--cyan);font-weight:bold}
+
+.terms{background:#0d1629}
+.term-box{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.term{
+ background:#17243b;padding:22px;border-radius:14px;
+ border:1px solid #2c405f;
+}
+.term-icon{font-size:27px}
+.term h3{font-size:16px;margin:9px 0}
+.term p{font-size:13px;color:var(--muted)}
+
+.notice{
+ max-width:850px;margin:30px auto 0;
+ padding:22px;border:1px solid #46567a;
+ border-radius:14px;background:#17243b;
+}
+.notice h3{color:var(--cyan);margin-bottom:8px}
+.notice p{color:#c3cee0;font-size:13px}
+
+.contact-grid{
+ display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;
+ align-items:start;
+}
+.contact-info{
+ padding:28px;border-radius:19px;
+ background:linear-gradient(145deg,#182c49,#27234e);
+ border:1px solid #3b4c77;
+}
+.contact-info h3{font-size:24px;margin-bottom:10px}
+.contact-info p{font-size:14px;color:#c1cde0;margin-bottom:20px}
+.contact-line{padding:13px 0;border-bottom:1px solid #ffffff20;font-size:14px}
+.contact-line strong{display:block;color:var(--cyan);font-size:11px;text-transform:uppercase}
+form{
+ background:#121e35;padding:28px;
+ border:1px solid #30425f;border-radius:19px;
+}
+form h3{font-size:22px;margin-bottom:5px}
+form>p{font-size:13px;color:var(--muted);margin-bottom:20px}
+label{font-size:13px;color:#dce6f5;font-weight:600}
+input,select,textarea{
+ width:100%;margin:7px 0 16px;padding:13px;
+ background:#091426;border:1px solid #394d6d;
+ border-radius:9px;color:white;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{resize:vertical}
+form button{width:100%}
+.form-small{font-size:11px;color:#93a5c0;margin-top:12px}
+
+.faq-list{max-width:780px;margin:auto}
+details{
+ background:#142139;border:1px solid #2b3c59;
+ border-radius:12px;padding:18px 20px;margin:12px 0;
+}
+summary{cursor:pointer;font-weight:700}
+details p{font-size:13px;color:var(--muted);padding-top:12px}
+
+footer{
+ padding:48px 0 25px;background:#050a14;
+ border-top:1px solid #202d43;
+}
+.footer-grid{
+ display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;
+}
+footer h3{margin-bottom:12px}
+footer p,footer a{font-size:13px;color:#a8b6cb}
+footer a:hover{color:var(--cyan)}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.copyright{
+ text-align:center;border-top:1px solid #202d43;
+ margin-top:35px;padding-top:20px;
+ color:#71829e;font-size:11px;
 }
 
-:root {
-  --blue: #60a5fa;
-  --cyan: #22d3ee;
-  --purple: #a78bfa;
-  --card: #111a30;
+@media(max-width:850px){
+ .hero-grid{grid-template-columns:1fr}
+ .hero-art{min-height:380px}
+ .grid4{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+ .contact-grid{grid-template-columns:1fr}
 }
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 8%;
-  background: #080c1b;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 1px solid #1e293b;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-  color: var(--cyan);
-}
-
-nav a {
-  text-decoration: none;
-  color: white;
-  margin-left: 20px;
-  font-size: 14px;
-}
-
-.hero {
-  min-height: 540px;
-  padding: 80px 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  background:
-    radial-gradient(circle at 80% 30%, #312e8160, transparent 40%),
-    radial-gradient(circle at 20% 80%, #0891b240, transparent 35%);
-}
-
-.hero-text { max-width: 600px; }
-
-.tag {
-  display: inline-block;
-  padding: 10px 15px;
-  background: #172554;
-  border: 1px solid #3b82f6;
-  border-radius: 30px;
-  color: #93c5fd;
-  margin-bottom: 20px;
-  font-size: 14px;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 6vw, 65px);
-  line-height: 1.1;
-  margin-bottom: 20px;
-}
-
-.gradient {
-  background: linear-gradient(90deg, #60a5fa, #22d3ee, #a78bfa);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  color: #cbd5e1;
-  line-height: 1.8;
-  margin-bottom: 30px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 14px 25px;
-  background: linear-gradient(90deg,#2563eb,#06b6d4);
-  border-radius: 12px;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 0 25px #2563eb40;
-}
-
-.btn:hover { transform: translateY(-2px); }
-
-.art {
-  width: 340px;
-  max-width: 100%;
-  padding: 25px;
-  border: 1px solid #334155;
-  background: #111a30;
-  border-radius: 25px;
-  box-shadow: 0 0 50px #6366f120;
-  transform: rotate(2deg);
-}
-
-.browser {
-  background: #080c1b;
-  border: 1px solid #334155;
-  border-radius: 15px;
-  overflow: hidden;
-}
-
-.dots {
-  padding: 12px;
-  display: flex;
-  gap: 6px;
-  border-bottom: 1px solid #334155;
-}
-
-.dot {
-  height: 9px;
-  width: 9px;
-  border-radius: 50%;
-  background: #60a5fa;
-}
-
-.mockup {
-  padding: 20px;
-  text-align: center;
-}
-
-.mockup h2 {
-  font-size: 23px;
-  margin: 18px 0 10px;
-}
-
-.mockup p { color: #94a3b8; font-size: 13px; }
-
-.mockimg {
-  height: 110px;
-  background: linear-gradient(135deg,#2563eb,#a78bfa,#22d3ee);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 45px;
-}
-
-section {
-  padding: 75px 8%;
-}
-
-.heading {
-  text-align: center;
-  font-size: 35px;
-  margin-bottom: 15px;
-}
-
-.sub {
-  text-align: center;
-  color: #94a3b8;
-  margin-bottom: 40px;
-  line-height: 1.7;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 22px;
-}
-
-.card {
-  padding: 28px;
-  background: linear-gradient(145deg,#111a30,#0d1427);
-  border: 1px solid #26344e;
-  border-radius: 20px;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #60a5fa;
-}
-
-.icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 17px;
-  background: #172554;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  margin-bottom: 20px;
-}
-
-.card h3 { margin-bottom: 12px; }
-
-.card p {
-  color: #94a3b8;
-  line-height: 1.7;
-  font-size: 14px;
-}
-
-.price {
-  color: #67e8f9 !important;
-  font-size: 28px !important;
-  font-weight: bold;
-  margin: 15px 0;
-}
-
-.pricing {
-  background: radial-gradient(circle at center,#17255450,transparent 60%);
-}
-
-.special {
-  border: 2px solid #22c55e;
-  position: relative;
-  box-shadow: 0 0 30px #22c55e15;
-}
-
-.offer {
-  display: inline-block;
-  background: #14532d;
-  color: #bbf7d0;
-  padding: 8px 12px;
-  border-radius: 9px;
-  font-weight: bold;
-  font-size: 12px;
-  margin-bottom: 15px;
-}
-
-.free {
-  color: #4ade80 !important;
-  font-size: 32px !important;
-  font-weight: bold;
-  margin: 15px 0;
-}
-
-.portfolio {
-  background: #0b1120;
-}
-
-.demo {
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid #334155;
-  background: #111a30;
-}
-
-.demo-top {
-  height: 180px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 50px;
-}
-
-.demo1 { background: linear-gradient(135deg,#f97316,#facc15); }
-.demo2 { background: linear-gradient(135deg,#2563eb,#22d3ee); }
-.demo3 { background: linear-gradient(135deg,#9333ea,#ec4899); }
-
-.demo-content { padding: 20px; }
-
-.demo-content p {
-  color: #94a3b8;
-  margin-top: 10px;
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-
-.step {
-  padding: 25px;
-  background: #111a30;
-  border-radius: 20px;
-  border: 1px solid #26344e;
-}
-
-.stepnum {
-  font-size: 30px;
-  color: var(--cyan);
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.step p {
-  color: #94a3b8;
-  margin-top: 10px;
-  line-height: 1.7;
-}
-
-.contact {
-  background: linear-gradient(135deg,#172554,#164e63);
-  border-radius: 25px;
-  text-align: center;
-  padding: 50px 25px;
-}
-
-.contact p {
-  color: #cbd5e1;
-  line-height: 1.8;
-  margin: 20px 0;
-}
-
-footer {
-  padding: 30px;
-  text-align: center;
-  color: #64748b;
-  border-top: 1px solid #1e293b;
-  line-height: 1.8;
-}
-
-@media(max-width:800px) {
-  .hero {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .art { margin: 10px auto; }
-
-  nav {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  nav a { margin: 0 8px; }
-
-  section { padding: 55px 6%; }
-
-  .hero h1 { font-size: 42px; }
+@media(max-width:600px){
+ .nav{flex-direction:column;padding:13px 0}
+ nav{gap:13px;flex-wrap:wrap;justify-content:center}
+ nav a{font-size:12px}
+ .nav>.btn{display:none}
+ .hero{padding:65px 0}
+ .hero-art{min-height:320px}
+ .browser{max-width:350px}
+ .tag-one{right:-3px}
+ .tag-two{left:-5px}
+ .grid3,.grid4,.pricing-grid,.portfolio-grid,.term-box,.footer-grid{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ section{padding:65px 0}
+ .price-card{padding:25px}
+ .portfolio-art{height:170px}
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="logo">⚡ SiteSpark Studio</div>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#"><span class="brand-icon">✦</span> SiteSpark <span>Studio</span></a>
+  <nav>
+   <a href="#services">Services</a>
+   <a href="#portfolio">Showcase</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-small" href="#pricing">Get Started ↗</a>
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="container hero-grid">
   <div>
-    <a href="#services">Services</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
-
-<!-- HERO SECTION -->
-<div class="hero">
-
-  <div class="hero-text">
-    <div class="tag">🚀 Affordable Website Solutions</div>
-
-    <h1>
-      Your Ideas.<br>
-      <span class="gradient">Our Websites.</span>
-    </h1>
-
-    <p>
-      Get a simple, beautiful and mobile-friendly website
-      for your business without spending a fortune.
-    </p>
-
-    <a href="#pricing" class="btn">Explore Our Offer</a>
+   <span class="eyebrow"><span class="dot"></span> AFFORDABLE WEBSITE SOLUTIONS</span>
+   <h1>Your Ideas.<br>Our <span class="gradient">Digital Magic.</span></h1>
+   <p class="hero-copy">Turn your ideas into beautiful websites. Whether you want to build it yourself or want us to handle everything, we've got you covered.</p>
+   <div class="hero-actions">
+    <a href="#pricing" class="btn">Explore Packages →</a>
+    <a href="#services" class="btn btn-outline">Discover Services</a>
+   </div>
+   <p class="hero-note">✦ Creative designs · Affordable prices · Mobile-friendly websites</p>
   </div>
 
-  <!-- CSS-BASED WEBSITE ILLUSTRATION -->
-  <div class="art">
-    <div class="browser">
-      <div class="dots">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-      </div>
-
-      <div class="mockup">
-        <div class="mockimg">⚡</div>
-        <h2>Build Your Presence</h2>
-        <p>Creative • Modern • Affordable</p>
-      </div>
+  <div class="hero-art">
+   <div class="glow"></div>
+   <div class="browser">
+    <div class="browser-top">
+     <span class="circle"></span><span class="circle"></span><span class="circle"></span>
+     <div class="address">www.yourbusiness.com</div>
     </div>
+    <div class="browser-content">
+     <div class="mock-nav"><span class="mock-logo">✦ YOUR BRAND</span><span>Home　About　Contact</span></div>
+     <div class="mock-hero">
+      <h3>Make Your<br>Business Shine.</h3>
+      <p>Beautiful websites for wonderful ideas.</p>
+      <span class="mock-btn">Explore More →</span>
+     </div>
+     <div class="mock-cards">
+      <div class="mock-card">🎨</div>
+      <div class="mock-card">💻</div>
+      <div class="mock-card">🚀</div>
+     </div>
+    </div>
+   </div>
+   <div class="float-tag tag-one">✨ Creative Designs</div>
+   <div class="float-tag tag-two">📱 Mobile Friendly</div>
+   <div class="float-tag tag-three">⚡ Starting at ₹99</div>
   </div>
-
-</div>
+ </div>
+</section>
 
 <!-- SERVICES -->
-<section id="services">
-
-  <h2 class="heading">What We Offer</h2>
-  <p class="sub">Simple digital services for small businesses.</p>
-
-  <div class="grid">
-
-    <div class="card">
-      <div class="icon">🌐</div>
-      <h3>Website Creation</h3>
-      <p>Beautiful basic websites designed to showcase your business.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🛠️</div>
-      <h3>Website Updates</h3>
-      <p>Minor text, image and content changes to your existing website.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🎨</div>
-      <h3>Poster & Banner</h3>
-      <p>Creative digital posters and promotional designs.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">📱</div>
-      <h3>Mobile-Friendly Design</h3>
-      <p>Simple layouts designed to work on phone and computer screens.</p>
-    </div>
-
+<section class="services" id="services">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">WHAT WE DO</span>
+   <h2>Everything Starts With An Idea.</h2>
+   <p>We help transform your ideas into an attractive online presence.</p>
   </div>
+
+  <div class="grid3">
+   <article class="card service-card">
+    <div class="illustration blue">🎨</div>
+    <div class="content">
+     <h3>Beautiful Website Designs</h3>
+     <p>Modern layouts, attractive colours and organised content to showcase your ideas.</p>
+    </div>
+   </article>
+   <article class="card service-card">
+    <div class="illustration pink">📱</div>
+    <div class="content">
+     <h3>Mobile-Friendly Websites</h3>
+     <p>Responsive designs that adapt to mobile phones, tablets and desktop screens.</p>
+    </div>
+   </article>
+   <article class="card service-card">
+    <div class="illustration green">🛍️</div>
+    <div class="content">
+     <h3>Business Websites</h3>
+     <p>Present your business, services, products and contact information online.</p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- SHOWCASE -->
+<section id="portfolio">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">DESIGN INSPIRATION</span>
+   <h2>Imagine What's Possible.</h2>
+   <p>Here are some sample design concepts that show the types of websites we can create.</p>
+  </div>
+
+  <div class="portfolio-grid">
+   <article class="portfolio">
+    <div class="portfolio-art one">
+     <div class="mini-site">
+      <strong>☕ Coffee House</strong>
+      <p>Fresh coffee. Beautiful moments.</p>
+      <div class="mini-lines"></div>
+      <div class="mini-lines" style="width:48%"></div>
+      <div class="mini-blocks"><span>☕</span><span>🥐</span><span>🍰</span></div>
+     </div>
+    </div>
+    <div class="portfolio-info">
+     <span class="example-label">SAMPLE CONCEPT</span>
+     <h3>Restaurant & Café</h3>
+     <p>Menus, business details and contact information.</p>
+    </div>
+   </article>
+
+   <article class="portfolio">
+    <div class="portfolio-art two">
+     <div class="mini-site">
+      <strong>Fashion Studio</strong>
+      <p>Style that speaks for you.</p>
+      <div class="mini-lines"></div>
+      <div class="mini-lines" style="width:55%"></div>
+      <div class="mini-blocks"><span>👗</span><span>👟</span><span>👜</span></div>
+     </div>
+    </div>
+    <div class="portfolio-info">
+     <span class="example-label">SAMPLE CONCEPT</span>
+     <h3>Fashion & Boutique</h3>
+     <p>Product showcases and stylish brand presentation.</p>
+    </div>
+   </article>
+
+   <article class="portfolio">
+    <div class="portfolio-art three">
+     <div class="mini-site">
+      <strong>Learn Academy</strong>
+      <p>Discover. Learn. Grow.</p>
+      <div class="mini-lines"></div>
+      <div class="mini-lines" style="width:60%"></div>
+      <div class="mini-blocks"><span>📚</span><span>🎓</span><span>💡</span></div>
+     </div>
+    </div>
+    <div class="portfolio-info">
+     <span class="example-label">SAMPLE CONCEPT</span>
+     <h3>Education Website</h3>
+     <p>Information pages for schools, tutors and classes.</p>
+    </div>
+   </article>
+  </div>
+  <p style="text-align:center;color:#899bb8;font-size:11px;margin-top:20px">These are illustrative sample concepts, not completed customer projects.</p>
+ </div>
+</section>
+
+<!-- WHY US -->
+<section class="services">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">WHY SITESPARK?</span>
+   <h2>Small Price. Big Possibilities.</h2>
+   <p>Get started online without spending a fortune.</p>
+  </div>
+  <div class="grid4">
+   <div class="card"><div class="icon">💎</div><h3>Affordable</h3><p>Packages starting at ₹99.</p></div>
+   <div class="card"><div class="icon">🎯</div><h3>Customised</h3><p>Designs based on your requirements.</p></div>
+   <div class="card"><div class="icon">📲</div><h3>Responsive</h3><p>Designed for different screen sizes.</p></div>
+   <div class="card"><div class="icon">🔄</div><h3>Free Minor Updates</h3><p>Minor future code updates at no extra charge.</p></div>
+  </div>
+ </div>
 </section>
 
 <!-- PRICING -->
-<section id="pricing" class="pricing">
-
-  <h2 class="heading">Simple Pricing</h2>
-  <p class="sub">Affordable prices to help small businesses get online.</p>
-
-  <div class="grid">
-
-    <div class="card special">
-
-      <div class="offer">🔥 LIMITED-TIME OFFER</div>
-
-      <h3>Basic Website</h3>
-
-      <p>A simple one-page website for your business.</p>
-
-      <div class="price">₹99</div>
-
-      <p>One-time basic creation fee.</p>
-
-      <p>Basic website design and layout.</p>
-
-    </div>
-
-    <div class="card special">
-
-      <div class="offer">🎁 LIMITED OFFER</div>
-
-      <h3>Future Minor Updates</h3>
-
-      <div class="free">FREE ₹0</div>
-
-      <p>Minor text, image and content changes.</p>
-
-      <p><strong style="color:#4ade80">
-        ALL FUTURE MINOR UPDATES FREE!
-      </strong></p>
-
-      <p>Major redesigns and additional features are not included.</p>
-
-    </div>
-
-    <div class="card">
-
-      <h3>Poster & Banner</h3>
-
-      <p>Simple promotional digital designs.</p>
-
-      <div class="price">₹50+</div>
-
-      <p>Price depends on design requirements.</p>
-
-    </div>
-
+<section id="pricing">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">SIMPLE & TRANSPARENT PRICING</span>
+   <h2>Choose Your Perfect Plan.</h2>
+   <p>Two simple options. Choose how much of the website work you want us to handle.</p>
   </div>
 
-  <p class="sub" style="margin-top:30px">
-    Domain registration, paid hosting and third-party services
-    are not included in the ₹99 price.
-  </p>
+  <div class="pricing-grid">
+   <article class="price-card">
+    <span class="plan-label">PLAN 01 · DO IT YOURSELF</span>
+    <h3 style="font-size:23px;margin-top:12px">DIY Website</h3>
+    <div class="price">₹99 <small>/ website</small></div>
+    <p class="price-desc">For people who want to create and publish their website themselves.</p>
+    <ul class="check-list">
+     <li>Complete website source code</li>
+     <li>Brief step-by-step written manual</li>
+     <li>Instructions for self-publishing</li>
+     <li>Free minor future code updates</li>
+    </ul>
+    <a href="#contact" class="btn btn-outline">Choose DIY Package →</a>
+    <p class="offer-note">You publish it yourself.</p>
+   </article>
 
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolio" class="portfolio">
-
-  <h2 class="heading">Creative Possibilities</h2>
-
-  <p class="sub">
-    Example concepts showing what a website could look like.
-  </p>
-
-  <div class="grid">
-
-    <div class="demo">
-      <div class="demo-top demo1">🍕</div>
-      <div class="demo-content">
-        <h3>Restaurant Website</h3>
-        <p>A menu, contact details and restaurant introduction.</p>
-      </div>
-    </div>
-
-    <div class="demo">
-      <div class="demo-top demo2">📚</div>
-      <div class="demo-content">
-        <h3>Tuition Website</h3>
-        <p>Information about classes, subjects and teachers.</p>
-      </div>
-    </div>
-
-    <div class="demo">
-      <div class="demo-top demo3">🛍️</div>
-      <div class="demo-content">
-        <h3>Shop Website</h3>
-        <p>A simple online showcase for a local business.</p>
-      </div>
-    </div>
-
+   <article class="price-card featured">
+    <span class="popular">COMPLETE SERVICE</span>
+    <span class="plan-label">PLAN 02 · DONE FOR YOU</span>
+    <h3 style="font-size:23px;margin-top:12px">Complete Website</h3>
+    <div class="price">₹119 <small>/ website</small></div>
+    <p class="price-desc">For people who want us to create and publish their website.</p>
+    <ul class="check-list">
+     <li>Complete website creation</li>
+     <li>Website setup and publishing</li>
+     <li>Customer provides preferred domain name</li>
+     <li>Delivery normally within 1–2 days</li>
+     <li>Free minor future updates</li>
+    </ul>
+    <a href="#contact" class="btn">Choose Complete Package →</a>
+    <p class="offer-note">We handle the website setup.</p>
+   </article>
   </div>
 
+  <div class="notice">
+   <h3>📢 A Note About Domains & Hosting</h3>
+   <p>Both packages exclude domain registration and paid hosting fees. For the complete package, we can publish on a suitable free hosting address. If you want a custom domain, its registration and any additional hosting charges are separate. Domain availability must be checked before purchase.</p>
+  </div>
+ </div>
 </section>
 
-<!-- WORK PROCESS -->
-<section>
-
-  <h2 class="heading">How It Works</h2>
-
-  <p class="sub">Getting your basic website is simple.</p>
-
+<!-- PROCESS -->
+<section class="services">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">HOW IT WORKS</span>
+   <h2>Your Website In 4 Simple Steps.</h2>
+   <p>Getting started is easier than you think.</p>
+  </div>
   <div class="steps">
-
-    <div class="step">
-      <div class="stepnum">01</div>
-      <h3>Contact Us</h3>
-      <p>Tell us about your business and website idea.</p>
-    </div>
-
-    <div class="step">
-      <div class="stepnum">02</div>
-      <h3>Design</h3>
-      <p>We create a basic website according to your requirements.</p>
-    </div>
-
-    <div class="step">
-      <div class="stepnum">03</div>
-      <h3>Review</h3>
-      <p>You review the website and request minor corrections.</p>
-    </div>
-
-    <div class="step">
-      <div class="stepnum">04</div>
-      <h3>Launch</h3>
-      <p>Your website can be published using suitable hosting.</p>
-    </div>
-
+   <div class="step"><div class="step-num">01</div><h3>Share Your Idea</h3><p>Tell us about your business and the website you want.</p></div>
+   <div class="step"><div class="step-num">02</div><h3>Choose Your Plan</h3><p>Select the ₹99 DIY or ₹119 Complete package.</p></div>
+   <div class="step"><div class="step-num">03</div><h3>Confirm Your Order</h3><p>Finalise the requirements and complete payment.</p></div>
+   <div class="step"><div class="step-num">04</div><h3>Get Your Website</h3><p>Receive your code and manual, or your published website.</p></div>
   </div>
+ </div>
+</section>
 
+<!-- TERMS -->
+<section class="terms">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">PLEASE READ</span>
+   <h2>Our Service Guidelines.</h2>
+   <p>Clear expectations help us deliver a better experience.</p>
+  </div>
+  <div class="term-box">
+   <div class="term"><div class="term-icon">🕕</div><h3>Contact Hours</h3><p>Customer enquiries are handled between 6 PM and 8 PM.</p></div>
+   <div class="term"><div class="term-icon">📅</div><h3>Delivery Time</h3><p>Complete website orders normally take 1–2 days after confirmation.</p></div>
+   <div class="term"><div class="term-icon">🔐</div><h3>Order Confirmation</h3><p>Work begins only after the order is 100% confirmed and full payment is received.</p></div>
+  </div>
+  <div class="notice">
+   <h3>Important Terms</h3>
+   <p>1. An enquiry does not automatically confirm an order.<br>
+   2. Full payment and confirmation are required before work starts.<br>
+   3. Delivery time is confirmed when an order is accepted.<br>
+   4. Minor updates are free; major redesigns and additional features may cost extra.<br>
+   5. Custom domain registration and paid hosting are not included in package prices.<br>
+   6. The ₹119 package includes publishing on a suitable free hosting service, not the purchase of a domain.</p>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section>
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">GOT QUESTIONS?</span>
+   <h2>Frequently Asked Questions.</h2>
+  </div>
+  <div class="faq-list">
+   <details><summary>What is the difference between ₹99 and ₹119?</summary><p>₹99 gives you complete website code and a written manual so you can publish it yourself. ₹119 includes website creation, setup and publishing handled by us.</p></details>
+   <details><summary>Do I get a domain name?</summary><p>You can tell us your preferred domain name. Domain registration costs are separate. Free hosting addresses may be available depending on the hosting provider.</p></details>
+   <details><summary>How long does it take?</summary><p>Complete website orders normally take 1–2 days after order confirmation. The exact delivery time is confirmed when the order is accepted.</p></details>
+   <details><summary>Are future updates free?</summary><p>Minor updates are free. Major redesigns, new pages or advanced features may require an additional charge.</p></details>
+   <details><summary>When will my website work begin?</summary><p>Only after your requirements are finalised, your order is 100% confirmed and full payment has been received.</p></details>
+  </div>
+ </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-
-  <div class="contact">
-
-    <h2>Let's Build Something!</h2>
-
-    <p>
-      Have a business or an idea that needs a website?<br>
-      Let's get started.
-    </p>
-
-    <!-- INSERT YOUR CONTACT METHOD HERE.
-         Replace this comment with a parent-managed email
-         or contact link before publishing. -->
-
-    <p>Contact details coming soon.</p>
-
+<section id="contact" class="services">
+ <div class="container">
+  <div class="section-head">
+   <span class="kicker">LET'S GET STARTED</span>
+   <h2>Tell Us Your Website Idea.</h2>
+   <p>Share your requirements and we'll get back to you during our contact hours.</p>
   </div>
 
+  <div class="contact-grid">
+   <div class="contact-info">
+    <h3>Let's Create Something Amazing! ✨</h3>
+    <p>Have a business, project or creative idea? Tell us about it. We'd love to help you build your online presence.</p>
+    <div class="contact-line"><strong>Business Email</strong>sitesparkstudio.in@gmail.com</div>
+    <div class="contact-line"><strong>Contact Hours</strong>6 PM – 8 PM</div>
+    <div class="contact-line"><strong>Normal Delivery</strong>1–2 days after confirmation</div>
+    <div class="contact-line"><strong>Starting Price</strong>₹99 per website</div>
+    <br>
+    <a class="btn btn-outline btn-small" href="mailto:sitesparkstudio.in@gmail.com">Email Us ↗</a>
+   </div>
+
+   <form id="orderForm">
+    <h3>Website Enquiry Form</h3>
+    <p>Fill in your details. Your email app will open with your enquiry prepared.</p>
+
+    <label>Your Name</label>
+    <input name="name" required placeholder="Enter your name">
+
+    <label>Your Email</label>
+    <input name="customerEmail" type="email" required placeholder="Enter your email address">
+
+    <label>Choose Your Package</label>
+    <select name="package" required>
+     <option value="">Select a package</option>
+     <option>DIY Website – ₹99</option>
+     <option>Complete Website – ₹119</option>
+    </select>
+
+    <label>Preferred Domain Name (optional)</label>
+    <input name="domain" placeholder="Example: mybusiness.com">
+
+    <label>Website Type</label>
+    <select name="type" required>
+     <option value="">Select website type</option>
+     <option>Business Website</option>
+     <option>Portfolio Website</option>
+     <option>Restaurant Website</option>
+     <option>Educational Website</option>
+     <option>Personal Website</option>
+     <option>Other</option>
+    </select>
+
+    <label>Describe Your Requirements</label>
+    <textarea name="requirements" rows="5" required placeholder="Tell us about your website, design, pages, pictures and features..."></textarea>
+
+    <button type="submit" class="btn">Send Enquiry ✉</button>
+    <p class="form-small">This form sends an enquiry by email. It does not automatically confirm an order or process payment.</p>
+   </form>
+  </div>
+ </div>
 </section>
 
-<!-- PAYMENT QR CODE -->
-<section style="text-align:center">
-
-  <h2 class="heading">Payment</h2>
-
-  <p class="sub">
-    Payment details will be shared after order confirmation.
-  </p>
-
-  <!-- INSERT YOUR UPI QR CODE IMAGE HERE.
-       Upload your QR image into the GitHub repository.
-       Replace this comment with:
-       <img src="your-qr-image.png" alt="Payment QR code">
-       Only use a parent-managed payment account. -->
-
-</section>
+</main>
 
 <footer>
-
-  <p>⚡ SiteSpark Studio</p>
-
-  <p>Simple websites. Affordable ideas.</p>
-
-  <p>© 2026 SiteSpark Studio</p>
-
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <a class="brand" href="#"><span class="brand-icon">✦</span> SiteSpark <span>Studio</span></a>
+    <p style="margin-top:14px;max-width:320px">Making your online presence shine. Creative, affordable and accessible website solutions.</p>
+   </div>
+   <div>
+    <h3>Quick Links</h3>
+    <div class="footer-links">
+     <a href="#services">Services</a>
+     <a href="#portfolio">Showcase</a>
+     <a href="#pricing">Pricing</a>
+     <a href="#contact">Contact</a>
+    </div>
+   </div>
+   <div>
+    <h3>Contact</h3>
+    <div class="footer-links">
+     <a href="mailto:sitesparkstudio.in@gmail.com">Business Email</a>
+     <a href="#terms">Service Guidelines</a>
+     <a href="#contact">Place An Enquiry</a>
+    </div>
+   </div>
+  </div>
+  <div class="copyright">
+   © 2026 SiteSpark Studio. All rights reserved.<br>
+   Your Ideas. Our Digital Magic.
+  </div>
+ </div>
 </footer>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const f=new FormData(this);
+
+ const subject=encodeURIComponent("New SiteSpark Studio Website Enquiry");
+
+ const body=encodeURIComponent(
+  "NEW WEBSITE ENQUIRY\n\n"+
+  "Name: "+f.get("name")+"\n"+
+  "Customer Email: "+f.get("customerEmail")+"\n"+
+  "Package: "+f.get("package")+"\n"+
+  "Preferred Domain: "+(f.get("domain")||"Not specified")+"\n"+
+  "Website Type: "+f.get("type")+"\n"+
+  "Requirements: "+f.get("requirements")+"\n\n"+
+  "Sent through SiteSpark Studio website."
+ );
+
+ window.location.href=
+  "mailto:sitesparkstudio.in@gmail.com?subject="+subject+"&body="+body;
+});
+</script>
 
 </body>
 </html>
